@@ -20,7 +20,7 @@ Add this to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/yourusername/AlertifySwift.git", from: "1.0.0")
+    .package(url: "https://github.com/keshavgesu1/AlertifySwift.git", from: "1.0.0")
 ]
 ```
 
