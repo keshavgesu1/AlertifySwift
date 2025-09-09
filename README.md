@@ -10,7 +10,7 @@ A comprehensive SwiftUI library providing beautiful, customizable UI components 
 - 💬 **Custom Alerts** - Confirmation, destructive, success, and error dialogs
 - 🎯 **Easy Integration** - Simple View extensions for one-line implementation
 - 🎨 **Highly Customizable** - Colors, sizes, animations, and positioning options
-- 📱 **iOS & macOS Support** - iOS 15.0+ and macOS 12.0+ support
+- 📱 **iOS & macOS Support** - iOS 15.0+ support
 
 ## Installation
 
