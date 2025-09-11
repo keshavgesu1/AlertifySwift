@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6B12B50E2E72D01B00A3544D /* AlertifySwift in Frameworks */ = {isa = PBXBuildFile; productRef = 6B12B50D2E72D01B00A3544D /* AlertifySwift */; };
 		6B9DAC902E7036FE000F741A /* AlertifySwift in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9DAC8F2E7036FE000F741A /* AlertifySwift */; };
 		A1234567890123456789012A /* DemoAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1234567890123456789012B /* DemoAppApp.swift */; };
 		A1234567890123456789012C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1234567890123456789012D /* ContentView.swift */; };
@@ -27,6 +28,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6B12B50E2E72D01B00A3544D /* AlertifySwift in Frameworks */,
 				6B9DAC902E7036FE000F741A /* AlertifySwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -114,7 +116,7 @@
 			);
 			mainGroup = A1234567890123456789012M;
 			packageReferences = (
-				6B9DAC8E2E7036FE000F741A /* XCLocalSwiftPackageReference "../../Swift_Loader" */,
+				6B12B50C2E72D01B00A3544D /* XCRemoteSwiftPackageReference "AlertifySwift" */,
 			);
 			productRefGroup = A1234567890123456789012O /* Products */;
 			projectDirPath = "";
@@ -354,14 +356,23 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		6B9DAC8E2E7036FE000F741A /* XCLocalSwiftPackageReference "../../Swift_Loader" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../Swift_Loader;
+/* Begin XCRemoteSwiftPackageReference section */
+		6B12B50C2E72D01B00A3544D /* XCRemoteSwiftPackageReference "AlertifySwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/keshavgesu1/AlertifySwift.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		6B12B50D2E72D01B00A3544D /* AlertifySwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B12B50C2E72D01B00A3544D /* XCRemoteSwiftPackageReference "AlertifySwift" */;
+			productName = AlertifySwift;
+		};
 		6B9DAC8F2E7036FE000F741A /* AlertifySwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AlertifySwift;

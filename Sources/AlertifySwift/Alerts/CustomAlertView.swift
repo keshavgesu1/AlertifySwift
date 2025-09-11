@@ -111,16 +111,19 @@ public extension CustomAlertView {
     static func confirmation(
         title: String,
         message: String,
-        confirmTitle: String = "Confirm",
-        cancelTitle: String = "Cancel",
+        confirmTitle: String? = nil,
+        cancelTitle: String? = nil,
         confirmAction: @escaping () -> Void,
         cancelAction: @escaping () -> Void = {}
     ) -> CustomAlertView {
-        CustomAlertView(
+        let localizedConfirmTitle = confirmTitle ?? LocalizationManager.shared.string("confirm")
+        let localizedCancelTitle = cancelTitle ?? LocalizationManager.shared.string("cancel")
+        
+        return CustomAlertView(
             title: title,
             subtitle: message,
-            primaryButton: (confirmTitle, confirmAction),
-            secondaryButton: (cancelTitle, cancelAction),
+            primaryButton: (localizedConfirmTitle, confirmAction),
+            secondaryButton: (localizedCancelTitle, cancelAction),
             primaryButtonColor: .blue
         )
     }
@@ -128,16 +131,19 @@ public extension CustomAlertView {
     static func destructive(
         title: String,
         message: String,
-        destructiveTitle: String = "Delete",
-        cancelTitle: String = "Cancel",
+        destructiveTitle: String? = nil,
+        cancelTitle: String? = nil,
         destructiveAction: @escaping () -> Void,
         cancelAction: @escaping () -> Void = {}
     ) -> CustomAlertView {
-        CustomAlertView(
+        let localizedDestructiveTitle = destructiveTitle ?? LocalizationManager.shared.string("delete")
+        let localizedCancelTitle = cancelTitle ?? LocalizationManager.shared.string("cancel")
+        
+        return CustomAlertView(
             title: title,
             subtitle: message,
-            primaryButton: (destructiveTitle, destructiveAction),
-            secondaryButton: (cancelTitle, cancelAction),
+            primaryButton: (localizedDestructiveTitle, destructiveAction),
+            secondaryButton: (localizedCancelTitle, cancelAction),
             primaryButtonColor: .red
         )
     }
@@ -145,13 +151,15 @@ public extension CustomAlertView {
     static func success(
         title: String,
         message: String,
-        buttonTitle: String = "OK",
+        buttonTitle: String? = nil,
         action: @escaping () -> Void = {}
     ) -> CustomAlertView {
-        CustomAlertView(
+        let localizedButtonTitle = buttonTitle ?? LocalizationManager.shared.string("ok")
+        
+        return CustomAlertView(
             title: title,
             subtitle: message,
-            primaryButton: (buttonTitle, action),
+            primaryButton: (localizedButtonTitle, action),
             secondaryButton: nil,
             primaryButtonColor: .green
         )
@@ -160,13 +168,15 @@ public extension CustomAlertView {
     static func error(
         title: String,
         message: String,
-        buttonTitle: String = "OK",
+        buttonTitle: String? = nil,
         action: @escaping () -> Void = {}
     ) -> CustomAlertView {
-        CustomAlertView(
+        let localizedButtonTitle = buttonTitle ?? LocalizationManager.shared.string("ok")
+        
+        return CustomAlertView(
             title: title,
             subtitle: message,
-            primaryButton: (buttonTitle, action),
+            primaryButton: (localizedButtonTitle, action),
             secondaryButton: nil,
             primaryButtonColor: .red
         )
@@ -183,7 +193,7 @@ public extension CustomAlertView {
             return CustomAlertView(
                 title: title,
                 subtitle: message,
-                primaryButton: ("OK", primaryAction),
+                primaryButton: (LocalizationManager.shared.string("ok"), primaryAction),
                 secondaryButton: nil,
                 primaryButtonColor: .orange
             )
@@ -191,7 +201,7 @@ public extension CustomAlertView {
             return CustomAlertView(
                 title: title,
                 subtitle: message,
-                primaryButton: ("OK", primaryAction),
+                primaryButton: (LocalizationManager.shared.string("ok"), primaryAction),
                 secondaryButton: nil,
                 primaryButtonColor: .blue
             )

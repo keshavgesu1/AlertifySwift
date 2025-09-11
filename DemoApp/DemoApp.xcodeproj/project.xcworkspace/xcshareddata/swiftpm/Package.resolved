@@ -1,0 +1,15 @@
+{
+  "originHash" : "5e6e882bbb60ed72dac5e973dcf72335db521d2c59e45c56ac7062332098d18b",
+  "pins" : [
+    {
+      "identity" : "alertifyswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/keshavgesu1/AlertifySwift.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d5a45866120782736dd47db885a2a69d4f40045d"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -12,6 +12,9 @@ public class MyUI: ObservableObject {
     @Published var loaderColors: [Color] = [.blue]
     @Published var loaderSize: CGFloat = 40
     
+    // Localization support
+    public let localization = LocalizationManager.shared
+    
     private init() {}
     
     // MARK: - Toast Methods
@@ -70,7 +73,10 @@ public class MyUI: ObservableObject {
     
     // MARK: - Alert Methods
     public static func showAlert(title: String, message: String, type: AlertType = .info, primaryAction: @escaping () -> Void = {}) {
-        let alert = CustomAlertView.create(type: type, title: title, message: message, primaryAction: primaryAction)
+        let alert = CustomAlertView.create(type: type, title: title, message: message, primaryAction: {
+            primaryAction()
+            shared.currentAlert = nil
+        })
         shared.currentAlert = alert
     }
     
@@ -136,6 +142,119 @@ public class MyUI: ObservableObject {
         shared.currentBanner = nil
         shared.currentAlert = nil
         shared.showLoader = false
+    }
+    
+    // MARK: - Localization Methods
+    /// Set the language for AlertifySwift
+    public static func setLanguage(_ language: AlertifyLanguage) {
+        shared.localization.setLanguage(language)
+    }
+    
+    /// Get current language
+    public static func getCurrentLanguage() -> AlertifyLanguage {
+        return shared.localization.currentLanguage
+    }
+    
+    /// Get localized string
+    public static func localizedString(_ key: String) -> String {
+        return shared.localization.string(key)
+    }
+    
+    // MARK: - Localized Toast Methods
+    public static func showSuccessToastLocalized(duration: Double = 3.0, touchOutsideToDismiss: Bool = true) {
+        showSuccessToast(shared.localization.string("toast_success"), duration: duration, touchOutsideToDismiss: touchOutsideToDismiss)
+    }
+    
+    public static func showErrorToastLocalized(duration: Double = 3.0, touchOutsideToDismiss: Bool = true) {
+        showErrorToast(shared.localization.string("toast_error"), duration: duration, touchOutsideToDismiss: touchOutsideToDismiss)
+    }
+    
+    public static func showWarningToastLocalized(duration: Double = 3.0, touchOutsideToDismiss: Bool = true) {
+        showWarningToast(shared.localization.string("toast_warning"), duration: duration, touchOutsideToDismiss: touchOutsideToDismiss)
+    }
+    
+    public static func showInfoToastLocalized(duration: Double = 3.0, touchOutsideToDismiss: Bool = true) {
+        showInfoToast(shared.localization.string("toast_info"), duration: duration, touchOutsideToDismiss: touchOutsideToDismiss)
+    }
+    
+    // MARK: - Localized Banner Methods
+    public static func showSuccessBannerLocalized(duration: Double = 4.0, touchOutsideToDismiss: Bool = true) {
+        showSuccessBanner(
+            title: shared.localization.string("success"),
+            message: shared.localization.string("success_changes_saved"),
+            duration: duration,
+            touchOutsideToDismiss: touchOutsideToDismiss
+        )
+    }
+    
+    public static func showErrorBannerLocalized(duration: Double = 4.0, touchOutsideToDismiss: Bool = true) {
+        showErrorBanner(
+            title: shared.localization.string("error"),
+            message: shared.localization.string("error_try_again"),
+            duration: duration,
+            touchOutsideToDismiss: touchOutsideToDismiss
+        )
+    }
+    
+    public static func showWarningBannerLocalized(duration: Double = 4.0, touchOutsideToDismiss: Bool = true) {
+        showWarningBanner(
+            title: shared.localization.string("warning"),
+            message: shared.localization.string("warning_check_input_proceed"),
+            duration: duration,
+            touchOutsideToDismiss: touchOutsideToDismiss
+        )
+    }
+    
+    public static func showInfoBannerLocalized(duration: Double = 4.0, touchOutsideToDismiss: Bool = true) {
+        showInfoBanner(
+            title: shared.localization.string("info"),
+            message: shared.localization.string("info_banner_message"),
+            duration: duration,
+            touchOutsideToDismiss: touchOutsideToDismiss
+        )
+    }
+    
+    // MARK: - Localized Alert Methods
+    public static func showSuccessAlertLocalized() {
+        showAlert(
+            title: shared.localization.string("success"),
+            message: shared.localization.string("success_operation_completed"),
+            type: .success
+        )
+    }
+    
+    public static func showConfirmationAlertLocalized(confirmAction: @escaping () -> Void, cancelAction: @escaping () -> Void = {}) {
+        showConfirmationAlert(
+            title: shared.localization.string("confirm_delete_item"),
+            message: shared.localization.string("confirm_delete_message"),
+            confirmAction: confirmAction,
+            cancelAction: cancelAction
+        )
+    }
+    
+    public static func showDestructiveAlertLocalized(destructiveAction: @escaping () -> Void, cancelAction: @escaping () -> Void = {}) {
+        showDestructiveAlert(
+            title: shared.localization.string("confirm_delete_account"),
+            message: shared.localization.string("confirm_delete_account_message"),
+            destructiveAction: destructiveAction,
+            cancelAction: cancelAction
+        )
+    }
+    
+    /// Show language picker as an alert
+    public static func showLanguagePicker() {
+        let alert = CustomAlertView(
+            title: "Select Language",
+            subtitle: "Choose your preferred language for AlertifySwift",
+            primaryButton: ("Apply", {
+                // Language is already applied when selected
+                MyUI.dismissAlert()
+            }),
+            secondaryButton: ("Cancel", {
+                MyUI.dismissAlert()
+            })
+        )
+        shared.currentAlert = alert
     }
 }
 

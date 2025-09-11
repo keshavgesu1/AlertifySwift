@@ -9,10 +9,14 @@ import SwiftUI
 /// - Banner notifications  
 /// - Custom alert dialogs
 /// - Easy-to-use View extensions
+/// - Multi-language localization support (EN, FR, ES, DE, RU)
 ///
 /// ## Quick Start
 /// ```swift
 /// import AlertifySwift
+///
+/// // Set language (optional, defaults to English)
+/// MyUI.setLanguage(.french)
 ///
 /// // Show a loader
 /// myView.showLoader(type: .spinningCircle, colors: [.blue, .purple])
@@ -20,12 +24,9 @@ import SwiftUI
 /// // Show a toast
 /// myView.showSuccessToast("Operation completed!")
 ///
-/// // Show an alert
-/// myView.showConfirmationAlert(
-///     title: "Delete Item",
-///     message: "Are you sure?",
-///     isPresented: $showAlert
-/// )
+/// // Show localized alerts
+/// MyUI.showSuccessAlertLocalized()
+/// MyUI.showConfirmationAlertLocalized { print("Confirmed") }
 /// ```
 
 // All public components are automatically available when importing AlertifySwift
@@ -40,12 +41,19 @@ import SwiftUI
 /// ContentView()
 ///     .withMyUI()
 /// 
+/// // Set language (optional)
+/// MyUI.setLanguage(.spanish)
+/// 
 /// // Then use anywhere in your app
 /// MyUI.showSuccessToast("Profile updated 🎉")
 /// MyUI.showErrorToast("Something went wrong!")
 /// MyUI.showConfirmationAlert(title: "Delete Item", message: "Are you sure?") {
 ///     print("Confirmed")
 /// }
+/// 
+/// // Or use localized versions
+/// MyUI.showSuccessToastLocalized()
+/// MyUI.showConfirmationAlertLocalized { print("Confirmed") }
 /// MyUI.showLoader(type: .spinningCircle, colors: [.blue, .purple])
 /// ```
 /// 

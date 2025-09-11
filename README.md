@@ -1,6 +1,6 @@
 # AlertifySwift 🚀
 
-A comprehensive SwiftUI library providing beautiful, customizable UI components including animated loaders, toast notifications, banner alerts, and custom dialogs.
+A comprehensive SwiftUI library providing beautiful, customizable UI components including animated loaders, toast notifications, banner alerts, custom dialogs, and multi-language localization support.
 
 ## Features
 
@@ -8,6 +8,7 @@ A comprehensive SwiftUI library providing beautiful, customizable UI components 
 - 🍞 **Toast Notifications** - Success, error, warning, and info toasts with smooth animations
 - 🏷️ **Banner Alerts** - Prominent banner notifications for important messages
 - 💬 **Custom Alerts** - Confirmation, destructive, success, and error dialogs
+- 🌍 **Multi-Language Support** - English, French, Spanish, German, Russian localization
 - 🎯 **Easy Integration** - Simple View extensions for one-line implementation
 - 🎨 **Highly Customizable** - Colors, sizes, animations, and positioning options
 - 📱 **iOS & macOS Support** - iOS 15.0+ support
@@ -63,6 +64,15 @@ struct ContentView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                     MyUI.hideLoader()
                 }
+            }
+            
+            // 🌍 Localization Examples
+            Button("Set French") {
+                MyUI.setLanguage(.french)
+            }
+            
+            Button("Localized Success Toast") {
+                MyUI.showSuccessToastLocalized()
             }
         }
     }
@@ -204,6 +214,170 @@ MyUI.showErrorBanner(title: "Important", message: "Cannot dismiss by tapping", t
 - **Banners**: Tap anywhere on the banner to dismiss (if enabled)
 - **Alerts**: Tap outside the alert to dismiss (if enabled)
 - **Loaders**: Tap anywhere on the overlay to dismiss (always enabled)
+
+## 🌍 Localization Support
+
+AlertifySwift includes comprehensive multi-language support with 5 languages and easy-to-use localization methods.
+
+### Supported Languages
+
+- 🇺🇸 **English** (en) - Default
+- 🇫🇷 **French** (fr) - Français
+- 🇪🇸 **Spanish** (es) - Español
+- 🇩🇪 **German** (de) - Deutsch
+- 🇷🇺 **Russian** (ru) - Русский
+
+### Setting Language
+
+```swift
+// Set language for all AlertifySwift components
+MyUI.setLanguage(.french)
+MyUI.setLanguage(.spanish)
+MyUI.setLanguage(.german)
+MyUI.setLanguage(.russian)
+MyUI.setLanguage(.english) // Back to English
+
+// Get current language
+let currentLanguage = MyUI.getCurrentLanguage()
+print(currentLanguage.nativeName) // "Français", "Español", etc.
+```
+
+### Localized UI Components
+
+Use pre-localized versions of all UI components:
+
+```swift
+// Localized toasts
+MyUI.showSuccessToastLocalized()    // Shows localized success message
+MyUI.showErrorToastLocalized()      // Shows localized error message
+MyUI.showWarningToastLocalized()    // Shows localized warning message
+MyUI.showInfoToastLocalized()       // Shows localized info message
+
+// Localized banners
+MyUI.showSuccessBannerLocalized()   // Shows localized success banner
+MyUI.showErrorBannerLocalized()     // Shows localized error banner
+MyUI.showWarningBannerLocalized()   // Shows localized warning banner
+MyUI.showInfoBannerLocalized()      // Shows localized info banner
+
+// Localized alerts
+MyUI.showSuccessAlertLocalized()           // Shows localized success alert
+MyUI.showConfirmationAlertLocalized {       // Shows localized confirmation alert
+    print("User confirmed")
+}
+MyUI.showDestructiveAlertLocalized {        // Shows localized destructive alert
+    print("User deleted")
+}
+```
+
+### Custom Localized Strings
+
+Access any localized string directly:
+
+```swift
+// Get localized strings
+let successText = MyUI.localizedString("success")           // "Success!", "Succès!", "¡Éxito!", etc.
+let errorText = MyUI.localizedString("error")               // "Error", "Erreur", "Error", etc.
+let confirmText = MyUI.localizedString("confirm")           // "Confirm", "Confirmer", "Confirmar", etc.
+let cancelText = MyUI.localizedString("cancel")             // "Cancel", "Annuler", "Cancelar", etc.
+
+// Use in custom components
+CustomAlertView(
+    title: MyUI.localizedString("success"),
+    message: MyUI.localizedString("success_operation_completed"),
+    primaryButton: (MyUI.localizedString("ok"), {})
+)
+```
+
+### Language Persistence
+
+Language preferences are automatically saved and restored:
+
+```swift
+// Language is automatically saved to UserDefaults
+MyUI.setLanguage(.french)
+
+// App restart - language preference is restored
+// No need to set language again
+```
+
+### Available Localized Strings
+
+The library includes 50+ localized strings covering all UI components:
+
+**Common Actions:**
+- `ok`, `cancel`, `confirm`, `delete`, `yes`, `no`
+
+**Success Messages:**
+- `success`, `success_profile_updated`, `success_changes_saved`, `success_operation_completed`
+
+**Error Messages:**
+- `error`, `error_something_wrong`, `error_try_again`
+
+**Warning Messages:**
+- `warning`, `warning_check_input`, `warning_check_input_proceed`
+
+**Info Messages:**
+- `info`, `info_message`, `info_banner_message`, `info_process_finished`
+
+**Confirmation Messages:**
+- `confirm_delete_item`, `confirm_delete_message`, `confirm_delete_account`
+
+**Toast Messages:**
+- `toast_success`, `toast_error`, `toast_warning`, `toast_info`
+
+### Language Picker Component
+
+Include a beautiful language picker in your app:
+
+```swift
+import AlertifySwift
+
+struct SettingsView: View {
+    var body: some View {
+        VStack {
+            Text("Language Settings")
+                .font(.title)
+            
+            LanguagePickerView() // Beautiful grid-based language selector
+        }
+    }
+}
+```
+
+### Example: Multi-Language App
+
+```swift
+struct MultiLanguageApp: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            // Language selection buttons
+            HStack {
+                Button("🇺🇸") { MyUI.setLanguage(.english) }
+                Button("🇫🇷") { MyUI.setLanguage(.french) }
+                Button("🇪🇸") { MyUI.setLanguage(.spanish) }
+                Button("🇩🇪") { MyUI.setLanguage(.german) }
+                Button("🇷🇺") { MyUI.setLanguage(.russian) }
+            }
+            
+            // Current language display
+            Text("Current: \(MyUI.getCurrentLanguage().nativeName)")
+                .font(.caption)
+                .foregroundColor(.secondary)
+            
+            // Localized UI components
+            Button("Show Localized Success") {
+                MyUI.showSuccessToastLocalized()
+            }
+            
+            Button("Show Localized Confirmation") {
+                MyUI.showConfirmationAlertLocalized {
+                    MyUI.showSuccessToastLocalized()
+                }
+            }
+        }
+    }
+}
+```
 
 ## Customization Options
 
@@ -746,7 +920,7 @@ struct MyView: View {
 
 ## Demo
 
-Run the included demo to see all components in action:
+Run the included demo to see all components in action, including the new localization features:
 
 ```swift
 import AlertifySwift
@@ -758,6 +932,29 @@ struct ContentView: View {
 }
 ```
 
+The demo includes:
+- 🎨 All 6 loader types with different colors and animations
+- 🍞 Toast notifications with various styles and positions
+- 🏷️ Banner alerts with different types and durations
+- 💬 Custom alerts including confirmation and destructive dialogs
+- 🌍 **NEW**: Language selection buttons (English, French, Spanish, German, Russian)
+- 🌍 **NEW**: Localized UI components that change based on selected language
+- 🌍 **NEW**: Real-time language switching with immediate UI updates
+
+### Demo Features
+
+**Localization Demo:**
+- Language selection buttons for all 5 supported languages
+- Current language display showing native language name
+- Localized success toasts, error banners, and confirmation alerts
+- Real-time language switching - change language and see immediate effects
+
+**Interactive Testing:**
+- Tap-to-dismiss functionality for all components
+- Auto-dismiss timers with customizable durations
+- Touch outside to dismiss for alerts and loaders
+- Programmatic control of all UI components
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -766,6 +963,39 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## 🌍 Localization Quick Reference
+
+### Supported Languages
+```swift
+AlertifyLanguage.english   // 🇺🇸 English (default)
+AlertifyLanguage.french   // 🇫🇷 Français
+AlertifyLanguage.spanish  // 🇪🇸 Español
+AlertifyLanguage.german   // 🇩🇪 Deutsch
+AlertifyLanguage.russian  // 🇷🇺 Русский
+```
+
+### Quick Setup
+```swift
+// 1. Set language
+MyUI.setLanguage(.french)
+
+// 2. Use localized components
+MyUI.showSuccessToastLocalized()
+MyUI.showConfirmationAlertLocalized { /* action */ }
+
+// 3. Access localized strings
+let text = MyUI.localizedString("success") // "Succès!"
+```
+
+### Language Picker
+```swift
+LanguagePickerView() // Beautiful grid-based selector
+```
+
 ## Support
 
 If you find this library helpful, please consider giving it a ⭐ on GitHub!
+
+### 🌍 Localization Support
+
+For questions about localization or to request additional languages, please open an issue with the `localization` label.

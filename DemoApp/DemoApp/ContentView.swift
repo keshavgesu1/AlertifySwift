@@ -194,6 +194,69 @@ struct ContentView: View {
                         }
                     }
                     
+                    // Localization Examples
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("🌍 Localization")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                        
+                        VStack(spacing: 12) {
+                            Button("Set French") {
+                                MyUI.setLanguage(.french)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            
+                            Button("Set Spanish") {
+                                MyUI.setLanguage(.spanish)
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundColor(.orange)
+                            
+                            Button("Set German") {
+                                MyUI.setLanguage(.german)
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundColor(.purple)
+                            
+                            Button("Localized Success Toast") {
+                                MyUI.showSuccessToastLocalized()
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundColor(.green)
+                            
+                            Button("Localized Error Banner") {
+                                MyUI.showErrorBannerLocalized()
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundColor(.red)
+                            
+                            Button("Localized Confirmation Alert") {
+                                MyUI.showConfirmationAlertLocalized {
+                                    MyUI.showSuccessToastLocalized()
+                                }
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundColor(.blue)
+                        }
+                        
+                        // Language Selection
+                        HStack {
+                            Text("Current Language:")
+                                .font(.subheadline)
+                                .foregroundColor(.secondary)
+                            
+                            Spacer()
+                            
+                            Text(MyUI.getCurrentLanguage().nativeName)
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                        }
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
+                        .background(Color(.systemGray6))
+                        .cornerRadius(8)
+                    }
+                    
                     // Dismiss All
                     Button("Dismiss All") {
                         MyUI.dismissAll()

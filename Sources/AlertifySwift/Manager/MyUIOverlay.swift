@@ -43,8 +43,8 @@ public struct MyUIOverlay: View {
                 Color.black.opacity(0.4)
                     .ignoresSafeArea()
                     .onTapGesture {
-                        // Only dismiss if touchOutsideToDismiss is true
-                        // This will be handled by the alert itself
+                        // Dismiss alert when tapping outside
+                        MyUI.dismissAlert()
                     }
                 
                 alert
